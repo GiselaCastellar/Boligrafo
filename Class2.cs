@@ -2,8 +2,8 @@
 
 public class SmartPen
 {
-    public string Marca { get; set; }
-    public bool Conectado { get; set; }
+    public string Marca { get; private set; }
+    public bool Conectado { get; private set; }
 
     public SmartPen(string marca)
     {
@@ -11,21 +11,15 @@ public class SmartPen
         Conectado = false;
     }
 
-    public void Conectar()
+    public string Conectar()
     {
         Conectado = true;
-        Console.WriteLine($"{Marca} conectado vía Bluetooth.");
+        return $"{Marca} conectado vía Bluetooth.";
     }
 
-    public void EscribirDigital(string texto)
+    public string Desconectar()
     {
-        if (Conectado)
-        {
-            Console.WriteLine($"[{Marca}] escribe digitalmente: {texto}");
-        }
-        else
-        {
-            Console.WriteLine("El SmartPen no está conectado.");
-        }
+        Conectado = false;
+        return $"{Marca} desconectado.";
     }
 }
